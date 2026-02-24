@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>যাকাত ক্যালকুলেটর (বাংলা)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121b2f;
+      --muted: #9fb0d0;
+      --text: #e8eeff;
+      --accent: #4dd4ac;
+      --danger: #ff6b6b;
+      --border: #223055;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans Bengali", "Noto Sans", sans-serif;
+      background: radial-gradient(1000px 600px at 20% 0%, #18244a 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+    }
+
+    header {
+      padding: 10px 2px 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 880px) {
+      .grid {
+        grid-template-columns: 1.2fr .8fr
+      }
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--card), transparent 6%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #dbe6ff;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .row {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field {
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .12);
+      border-radius: 12px;
+      padding: 10px 10px 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      padding: 2px 0;
+    }
+
+    input::placeholder {
+      color: #7f91b7
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #7f91b7;
+      margin-top: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button.primary {
+      background: color-mix(in srgb, var(--accent), transparent 78%);
+      border-color: color-mix(in srgb, var(--accent), var(--border) 60%);
+    }
+
+    button:hover {
+      filter: brightness(1.06)
+    }
+
+    .result {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .12);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .big {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 4px 0 0;
+      letter-spacing: .2px;
+    }
+
+    .ok {
+      color: var(--accent)
+    }
+
+    .no {
+      color: var(--danger)
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .two {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .footer {
+      margin-top: 12px;
+      color: #7f91b7;
+      font-size: 12px;
+    }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      color: #cfe0ff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>যাকাত ক্যালকুলেটর (বাংলা)</h1>
+      <p class="sub">আপনার সম্পদ অনুযায়ী নেসাব পূরণ হলে যাকাত হবে মোট নেট সম্পদের <b>২.৫%</b>।</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>ইনপুট</h2>
+
+        <div class="row">
+          <div class="field">
+            <label for="goldGram">স্বর্ণ (গ্রাম)</label>
+            <input id="goldGram" type="number" min="0" step="0.01" placeholder="যেমন: 15" />
+            <div class="hint">আপনার কাছে থাকা মোট স্বর্ণের ওজন (গ্রামে)।</div>
+          </div>
+          <div class="field">
+            <label for="goldPrice">স্বর্ণের দাম (প্রতি গ্রাম)</label>
+            <input id="goldPrice" type="number" min="0" step="0.01" placeholder="যেমন: 9000" />
+            <div class="hint">আপনার এলাকার বাজারদর (টাকা/গ্রাম)।</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="silverGram">রূপা (গ্রাম)</label>
+            <input id="silverGram" type="number" min="0" step="0.01" placeholder="যেমন: 200" />
+            <div class="hint">আপনার কাছে থাকা মোট রূপার ওজন (গ্রামে)।</div>
+          </div>
+          <div class="field">
+            <label for="silverPrice">রূপার দাম (প্রতি গ্রাম)</label>
+            <input id="silverPrice" type="number" min="0" step="0.01" placeholder="যেমন: 120" />
+            <div class="hint">আপনার এলাকার বাজারদর (টাকা/গ্রাম)।</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="cash">নগদ টাকা</label>
+            <input id="cash" type="number" min="0" step="1" placeholder="যেমন: 50000" />
+          </div>
+          <div class="field">
+            <label for="bank">ব্যাংক/সেভিংস</label>
+            <input id="bank" type="number" min="0" step="1" placeholder="যেমন: 150000" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="business">ব্যবসার মাল (বর্তমান মূল্য)</label>
+            <input id="business" type="number" min="0" step="1" placeholder="যেমন: 80000" />
+            <div class="hint">স্টক/ইনভেন্টরি ইত্যাদির বর্তমান বাজারমূল্য।</div>
+          </div>
+          <div class="field">
+            <label for="receivable">পাওনা টাকা (ফেরত পাওয়ার আশা আছে)</label>
+            <input id="receivable" type="number" min="0" step="1" placeholder="যেমন: 20000" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="debt">ঋণ/দেনা (বিয়োগ হবে)</label>
+            <input id="debt" type="number" min="0" step="1" placeholder="যেমন: 30000" />
+            <div class="hint">পরিশোধযোগ্য ঋণ, বাকি বিল, স্বল্পমেয়াদি দেনা ইত্যাদি।</div>
+          </div>
+          <div class="field">
+            <label for="nisabType">নেসাব ভিত্তি</label>
+            <select id="nisabType">
+              <option value="silver">রূপা ভিত্তিক (সাধারণত কম নেসাব)</option>
+              <option value="gold">স্বর্ণ ভিত্তিক</option>
+            </select>
+            <div class="hint">নেসাব = স্বর্ণ 87.48g বা রূপা 612.36g এর বাজারমূল্য।</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="calcBtn">হিসাব করুন</button>
+          <button id="resetBtn">রিসেট</button>
+          <button id="demoBtn" title="ডেমো ডাটা বসাবে">ডেমো</button>
+        </div>
+
+        <div class="footer">
+          টিপ: দামগুলো না দিলে যাকাত সঠিক হবে না। <span class="kbd">Tab</span> দিয়ে দ্রুত ফিল্ড বদলান।
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>ফলাফল</h2>
+        <div class="result">
+          <div class="pill">
+            <div style="color:var(--muted); font-size:13px;">মোট সম্পদ (স্বর্ণ+রূপা+নগদ+ব্যাংক+ব্যবসা+পাওনা)</div>
+            <div class="big" id="totalAsset">৳0</div>
+          </div>
+
+          <div class="pill">
+            <div style="color:var(--muted); font-size:13px;">নেট সম্পদ (মোট সম্পদ - দেনা)</div>
+            <div class="big" id="netAsset">৳0</div>
+          </div>
+
+          <div class="two">
+            <div class="pill">
+              <div style="color:var(--muted); font-size:13px;">নেসাব</div>
+              <div class="big" id="nisabValue">৳0</div>
+              <div class="hint" id="nisabNote">রূপা ভিত্তিক</div>
+            </div>
+
+            <div class="pill">
+              <div style="color:var(--muted); font-size:13px;">যাকাত যোগ্য?</div>
+              <div class="big" id="eligible">না</div>
+              <div class="hint" id="eligibleHint">নেট সম্পদ নেসাবের কম</div>
+            </div>
+          </div>
+
+          <div class="pill">
+            <div style="color:var(--muted); font-size:13px;">যাকাত (২.৫%)</div>
+            <div class="big" id="zakat">৳0</div>
+            <div class="hint">যাকাত যোগ্য হলে নেট সম্পদের ২.৫%</div>
+          </div>
+
+          <div class="note">
+            নোট: এটি একটি সাধারণ ক্যালকুলেটর। আপনার ব্যক্তিগত পরিস্থিতি অনুযায়ী (ঋণের ধরন, সম্পদের শ্রেণি, হাওল পূর্ণ
+            হওয়া ইত্যাদি)
+            আলেম/বিশ্বস্ত গাইড থেকে পরামর্শ নিলে ভালো।
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Constants: Nisab weights (commonly used)
+    const NISAB_GOLD_GRAM = 87.48;
+    const NISAB_SILVER_GRAM = 612.36;
+    const ZAKAT_RATE = 0.025;
+
+    const el = (id) => document.getElementById(id);
+
+    const inputs = {
+      goldGram: el("goldGram"),
+      goldPrice: el("goldPrice"),
+      silverGram: el("silverGram"),
+      silverPrice: el("silverPrice"),
+      cash: el("cash"),
+      bank: el("bank"),
+      business: el("business"),
+      receivable: el("receivable"),
+      debt: el("debt"),
+      nisabType: el("nisabType"),
+    };
+
+    const outputs = {
+      totalAsset: el("totalAsset"),
+      netAsset: el("netAsset"),
+      nisabValue: el("nisabValue"),
+      nisabNote: el("nisabNote"),
+      eligible: el("eligible"),
+      eligibleHint: el("eligibleHint"),
+      zakat: el("zakat"),
+    };
+
+    function num(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatBDT(amount) {
+      // Simple grouping (keeps it readable)
+      const rounded = Math.round((amount + Number.EPSILON) * 100) / 100;
+      return "৳" + rounded.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    function calculate() {
+      const goldValue = num(inputs.goldGram.value) * num(inputs.goldPrice.value);
+      const silverValue = num(inputs.silverGram.value) * num(inputs.silverPrice.value);
+
+      const cash = num(inputs.cash.value);
+      const bank = num(inputs.bank.value);
+      const business = num(inputs.business.value);
+      const receivable = num(inputs.receivable.value);
+      const debt = num(inputs.debt.value);
+
+      const totalAsset = goldValue + silverValue + cash + bank + business + receivable;
+      const netAsset = Math.max(0, totalAsset - debt);
+
+      const nisabType = inputs.nisabType.value;
+      let nisab = 0;
+      let note = "";
+
+      if (nisabType === "gold") {
+        nisab = NISAB_GOLD_GRAM * num(inputs.goldPrice.value);
+        note = "স্বর্ণ ভিত্তিক (" + NISAB_GOLD_GRAM + "g)";
+      } else {
+        nisab = NISAB_SILVER_GRAM * num(inputs.silverPrice.value);
+        note = "রূপা ভিত্তিক (" + NISAB_SILVER_GRAM + "g)";
+      }
+
+      const eligible = netAsset >= nisab && nisab > 0;
+
+      const zakat = eligible ? (netAsset * ZAKAT_RATE) : 0;
+
+      outputs.totalAsset.textContent = formatBDT(totalAsset);
+      outputs.netAsset.textContent = formatBDT(netAsset);
+      outputs.nisabValue.textContent = formatBDT(nisab);
+      outputs.nisabNote.textContent = note;
+
+      outputs.eligible.textContent = eligible ? "হ্যাঁ" : "না";
+      outputs.eligible.className = "big " + (eligible ? "ok" : "no");
+      outputs.eligibleHint.textContent = eligible
+        ? "নেট সম্পদ নেসাবের সমান/বেশি"
+        : "নেট সম্পদ নেসাবের কম বা দাম দেয়া হয়নি";
+
+      outputs.zakat.textContent = formatBDT(zakat);
+    }
+
+    function resetAll() {
+      Object.values(inputs).forEach((x) => {
+        if (!x) return;
+        if (x.tagName === "SELECT") return;
+        x.value = "";
+      });
+      inputs.nisabType.value = "silver";
+      calculate();
+    }
+
+    function demo() {
+      inputs.goldGram.value = 10;
+      inputs.goldPrice.value = 9000;
+      inputs.silverGram.value = 200;
+      inputs.silverPrice.value = 120;
+      inputs.cash.value = 50000;
+      inputs.bank.value = 150000;
+      inputs.business.value = 80000;
+      inputs.receivable.value = 20000;
+      inputs.debt.value = 30000;
+      inputs.nisabType.value = "silver";
+      calculate();
+    }
+
+    el("calcBtn").addEventListener("click", calculate);
+    el("resetBtn").addEventListener("click", resetAll);
+    el("demoBtn").addEventListener("click", demo);
+
+    // Auto-calc on input changes for smoother UX
+    Object.values(inputs).forEach((x) => x.addEventListener("input", calculate));
+    inputs.nisabType.addEventListener("change", calculate);
+
+    // First render
+    calculate();
+  </script>
+</body>
+
+</html>
